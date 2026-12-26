@@ -11,3 +11,6 @@
 [Wireless client discussion on JCOW414](https://github.com/Asjohn720/jiofiber-jcow414-openwrt/issues/8) documents a community fix on that platform. A repository topic tag is weaker evidence than a board definition and physical test.
 
 We found no JCO110 target in the [OpenWrt hardware table](https://openwrt.org/toh/start) checked on 26 December 2026. This can change. If you find one, link to the exact board definition and official support status in a documentation issue. Do not test another board's image. A settings backup cannot recover an unbootable device.
+
+
+**Observed USB media, JCO110 rev 01 / R1.136 (26 December 2026):** after inserting an exFAT USB drive with one original JPEG, the normal storage page listed the USB volume and the stock DMS ContentDirectory indexed and served that image. This is a local-media observation only — it does not change the board-support table or imply USB networking, repeating or OpenWrt support. [USB-01 report](../experiments/usb-01/report.md).
