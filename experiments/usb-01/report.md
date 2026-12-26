@@ -2,9 +2,9 @@
 
 **Date:** 2026-12-26
 **Unit:** JioFiber JCO110, hardware revision 01, stock firmware ARCTF1_JCO110_R1.136.
-**Status:** **successful one-pass media retrieval; safe removal not tested.** This is one unit, one image and one session. It does not establish general drive compatibility.
+**Status:** **successful one-pass media retrieval and decode; graphical player playback, safe removal and reinsertion are pending.** This is one unit, one image and one session. It does not establish general drive compatibility.
 
-**Related issue:** [JCO110 · Does USB media playback work offline?](../../issues/2)
+**Related issue:** [JCO110 · Does USB media playback work offline?](https://github.com/mithunkumar0604/ReRouter-JioFiber-Router-Reuse/issues/2)
 
 ## Result
 
@@ -15,8 +15,9 @@
 | Storage recognition | **Yes** | Advanced → Administration → Storage Devices listed the inserted USB drive (Device Type: usb) and reported one entry. |
 | Media server availability | **Yes** | The Jio DMS was reachable through its UPnP/DLNA advertisement immediately after insertion. It described itself as a MediaServer (DLNA DMS-1.50) with ContentDirectory. |
 | Media indexing | **Yes** | A ContentDirectory Browse under Storage → volume returned the test item: title REROUTER-USB-01-test-pattern, class object.item.imageItem, 1024×768, size 93,766 bytes, JPEG. |
-| Actual image playback | **Yes, retrieval and decode** | Fetching the item's ContentDirectory resource returned HTTP 200, image/jpeg, 93,766 bytes. SHA-256 matched the original; the decoded image was 1024×768 and the sampled quadrant colours matched the test pattern. No desktop photo app was used. |
-| Safe removal after the test | **Not tested** | The drive was safely ejected from Windows before insertion. Router-side safe removal / removal behaviour after serving was not tested in this pass; the drive remains inserted at the time of writing. |
+| Image retrieval and decode | **Yes** | Fetching the item's ContentDirectory resource returned HTTP 200, image/jpeg, 93,766 bytes. SHA-256 matched the original; the decoded image was 1024×768 and the sampled quadrant colours matched the test pattern. This is a retrieval/decode result, not a graphical media-player playback test. |
+| Graphical media-player playback | **Pending** | No graphical media player was used in the original pass. This remains a required control. |
+| Safe removal and reinsertion after serving | **Pending** | The drive was safely ejected from Windows before insertion. Router-side safe removal and removal/reinsertion behaviour were not tested in this pass; the drive remained inserted. |
 
 ## Controls and sequence
 
@@ -34,6 +35,10 @@ This shows that the stock JCO110 can **detect an exFAT USB volume, expose it thr
 
 The Storage Devices page displayed a "Shared" column as **no** while the DMS ContentDirectory and the media resource were working and returned the image. The meaning of that UI column is unresolved; it was not used as proof of DMS state.
 
-**Not tested:** safe removal / re-enumeration after serving; a graphical media player; multiple clients; thumbnails beyond the listing; audio or video; write access through DMS; USB networking. This is not evidence for USB tethering, Wi-Fi repeating, wired AP forwarding or OpenWrt support.
+**Pending / not tested:** safe removal and re-enumeration after serving; playback in a graphical media player; multiple clients; audio or video; write access through DMS; USB networking. This is not evidence for USB tethering, Wi-Fi repeating, wired AP forwarding or OpenWrt support.
 
 The owner's original run was short because the stock admin session times out after about three minutes. The results above came from the UI pages and DLNA queries captured during that run. No raw logs, screenshots, IP addresses, network names, device serial numbers or personal files are included in this public report.
+
+## Safe-removal investigation — pending action
+
+The shipped storage-page source contains a dedicated normal-admin **Safely Remove** handler for selected disk rows, separate from its destructive Format action. The original pass did not invoke it. The next action is to use that normal control with the owner present, then confirm the DMS listing disappears, reinsert the drive and confirm the listing returns. Until then, do not hot-unplug an actively mounted drive. If the device UI cannot complete the ejection, the safe fallback is to stop media access, power the unit down and only then remove the drive.
