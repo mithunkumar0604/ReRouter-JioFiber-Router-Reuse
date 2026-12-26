@@ -32,7 +32,7 @@ A listing alone is not decode or playback. Transfer time is local HTTP elapsed t
 
 - Binds **127.0.0.1 only**; requires the local Host and an `X-ReRouter-Media-Lab: 1` request header on POST; rejects foreign Origin. Content-Security-Policy rejects external resources.
 - Display and download are restricted to the explicit allowlist; unknown DMS titles are never returned. The media proxy fetches only an allowed item's chosen resource URL.
-- The privacy-safe Markdown/JSON report (Download links) excludes addresses, hostnames, network names, MACs, serial numbers, local paths, credentials, raw logs and screenshots. No cookies, telemetry, analytics, CDN or cloud API is used.
+- The privacy-safe Markdown/JSON report (Download links) excludes addresses, hostnames, device friendly names, network names, MACs, serial numbers, local paths, credentials, raw logs and screenshots. No cookies, telemetry, analytics, CDN or cloud API is used.
 - Safe USB removal, deletion, format and settings are outside this app. Do not unplug an actively mounted drive. Use the router's normal Safely Remove control with a person present.
 
 ## Files
@@ -41,7 +41,7 @@ A listing alone is not decode or playback. Transfer time is local HTTP elapsed t
 - `dlna.py` — stdlib SSDP discovery and read-only ContentDirectory SOAP client.
 - `allowlist.json` — explicit synthetic titles, expected sizes and SHA-256 hashes.
 - `static/` — dependency-free HTML, CSS and JS interface.
-- `tests/test_media_lab.py` — 14 offline HTTP/unit tests (XML parsing, allowlist filtering, privacy reports, verdicts, local-host checks).
+- `tests/test_media_lab.py` — 15 offline HTTP/unit tests (XML parsing, allowlist filtering, privacy reports, verdicts, local-host checks).
 
 ## Test
 

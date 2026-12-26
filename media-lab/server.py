@@ -323,9 +323,16 @@ class MediaLab:
                 if not _has_image_decoder():
                     r["decode"] = "untested"; return False
                 from PIL import Image
-                im = Image.open(io.BytesIO(blob)); im.load(); im.verify()
+                # Pillow requires verify() before load(); a verified file must be
+                # reopened before decode. Do both on fresh handles.
+                with Image.open(io.BytesIO(blob)) as verifier:
+                    verifier.verify()
+                with Image.open(io.BytesIO(blob)) as decoded:
+                    decoded.load()
+                    size = decoded.size
+                    fmt = decoded.format
                 r["decode"] = "pass"
-                r["notes"].append("server Pillow decode: " + str(getattr(im, "size", "")))
+                r["notes"].append("server Pillow verify then decode: " + str(fmt) + " " + str(size))
                 return True
             if kind == "text":
                 blob.decode("utf-8"); r["decode"] = "pass"; return True
@@ -393,7 +400,7 @@ class MediaLab:
             for item in ALLOW_ITEMS:
                 r = self.results[item["key"]]
                 files.append({"key": item["key"], "title": item["title"], "experiment": item.get("experiment", ""), "kind": item["kind"], "mime": item["mime"], "expected_bytes": item.get("bytes"), "expected_sha256": item.get("sha256"), "listed": r["listed"], "retrieval": r["retrieval"], "integrity": r["integrity"], "decode": r["decode"], "playback": r["playback"], "transfer_ms": r["transfer_ms"], "transfer_mb_s": r["transfer_mb_s"], "received_bytes": r["received_bytes"], "verdict": self.verdict(r)})
-            return {"schema": "rerouter.media_lab.report.v1", "app": {"name": APP_NAME, "version": APP_VERSION}, "generated_at": utc_now(), "scope": "Read-only local DLNA media compatibility bench for designated synthetic USB test files", "server": {"friendly_name": self.description.get("friendly_name") if self.description else None, "device_type": self.description.get("device_type") if self.description else None, "content_directory": bool(self.description)}, "privacy": {"description": "This report excludes network names, IP/MAC addresses, device serial numbers, hostnames, local paths, credentials, raw logs and screenshots.", "allowlist_only": True}, "summary": self.summary(), "files": files, "limits": ["One JCO110 and one local client; no general compatibility claim.", "Times are local HTTP transfer measurements, not storage benchmarks.", "Player results are client-side observations set only after browser playback events.", "Unsupported means a decoder/player did not accept the file; untested means no observation yet."], "task": {"errors_count": len(self.task["errors"]), "recovery_offered": bool(self.task["errors"])}}
+            return {"schema": "rerouter.media_lab.report.v1", "app": {"name": APP_NAME, "version": APP_VERSION}, "generated_at": utc_now(), "scope": "Read-only local DLNA media compatibility bench for designated synthetic USB test files", "server": {"device_type": self.description.get("device_type") if self.description else None, "content_directory": bool(self.description)}, "privacy": {"description": "This report excludes device friendly names, network names, IP/MAC addresses, device serial numbers, hostnames, local paths, credentials, raw logs and screenshots.", "allowlist_only": True}, "summary": self.summary(), "files": files, "limits": ["One JCO110 and one local client; no general compatibility claim.", "Times are local HTTP transfer measurements, not storage benchmarks.", "Player results are client-side observations set only after browser playback events.", "Unsupported means a decoder/player did not accept the file; untested means no observation yet."], "task": {"errors_count": len(self.task["errors"]), "recovery_offered": bool(self.task["errors"])}}
 
     def report_markdown(self) -> str:
         d = self.report_dict(); s = d["summary"]

@@ -1,3 +1,4 @@
+import io
 import json
 import sys
 import threading
@@ -7,6 +8,7 @@ import urllib.parse
 import urllib.request
 from http.client import HTTPConnection
 from pathlib import Path
+from unittest.mock import patch
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -115,8 +117,32 @@ class StateAndPolicyTests(unittest.TestCase):
         self.assertEqual(d["summary"]["pass"], 1); self.assertEqual(d["summary"]["total"], 9)
         self.assertNotIn("192.168.10.20", raw); self.assertNotIn("http://", raw); self.assertNotIn("source_ip", raw)
         self.assertNotIn("detail", d["files"][0]); self.assertEqual(d["privacy"]["allowlist_only"], True)
+        self.assertNotIn("Jio Media Server", raw)
+        self.assertNotIn("friendly_name", raw)
         self.assertEqual(d["files"][0]["verdict"], "pass")
-        md = lab.report_markdown(); self.assertIn("USB-01", md); self.assertTrue(md.startswith("# ReRouter Media Lab report"))
+        md = lab.report_markdown(); self.assertIn("USB-01", md); self.assertTrue(md.startswith("# ReRouter Media Lab report")); self.assertNotIn("Jio Media Server", md)
+
+    def test_pillow_verification_uses_fresh_handle_and_runs_verify_before_load(self):
+        events = []
+        class Stub:
+            def __init__(self, n):
+                self.n = n; self.size = (4, 3); self.format = "PNG"; self.loaded = False
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def verify(self):
+                events.append(("verify", self.n))
+                if self.loaded: raise AssertionError("verify after load")
+            def load(self):
+                events.append(("load", self.n))
+                if self.n != 1: raise AssertionError("loaded verifier handle instead of a fresh handle")
+                self.loaded = True
+        first, second = Stub(0), Stub(1)
+        lab = labserver.MediaLab()
+        with patch("PIL.Image.open", side_effect=[first, second]):
+            ok = lab.decode_available("usb02-image-jpeg", b"synthetic bytes; PIL open is patched")
+        self.assertTrue(ok)
+        self.assertEqual(events, [("verify", 0), ("load", 1)])
+        self.assertEqual(lab.results["usb02-image-jpeg"]["decode"], "pass")
 
     def test_observe_updates_browser_checks_and_rejects_bad_keys(self):
         lab = labserver.MediaLab()
