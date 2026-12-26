@@ -47,6 +47,12 @@ Three independent retrievals of that resource each returned HTTP 200 and 93,766 
 
 The same resource URL was then opened in the locally installed **VLC media player** GUI. Its window appeared with the item resource as the title; it played for four seconds and exited with code 0. This is a graphical-player observation for this one JPEG. It does not by itself establish graphical playback in every player or for other formats.
 
+### Visible-rendering check (27 December)
+
+A window title and a zero exit code do not by themselves prove that an image was painted. We therefore repeated the check with the exact same generated JPEG from its local copy in VLC 3.0.12, again without any admin login. VLC's window was confirmed on-screen and made the foreground window. An on-screen capture of its 1028×898 window contained the expected four full-colour quadrant fills: red top-left, green top-right, blue bottom-left and orange bottom-right. Those colours appear at the exact RGB values from the generated image (about 125k, 126k, 74k and 74k pixels respectively). This explicitly confirms that VLC visibly rendered the test pattern. The screenshot is a local check and is not published.
+
+This visible-rendering check used the local copy of the original file; the earlier DMS-resource-URL launch supplies the network-path observation. It does not by itself establish graphical playback in every player or for other formats.
+
 ## Safe-removal investigation — pending action
 
 The shipped storage-page source contains a dedicated normal-admin **Safely Remove** handler for selected disk rows, separate from its destructive Format action. The original pass did not invoke it. The next action is to use that normal control with the owner present, then confirm the DMS listing disappears, reinsert the drive and confirm the listing returns. Until then, do not hot-unplug an actively mounted drive. If the device UI cannot complete the ejection, the safe fallback is to stop media access, power the unit down and only then remove the drive.
