@@ -27,3 +27,13 @@ We found a BCM6838 experiment for a different board. Its author lists Ethernet a
 A repeatable isolated LAN test could establish wired access-point support. Wireless repeating needs separate evidence that the JCO110 itself associates upstream and forwards traffic for a second client. A phone providing internet to a laptop does not satisfy that test.
 
 Future entries should include a date, model and revision, the question, controls, outcome, limitations and a public issue link. Keep earlier corrections visible.
+
+## 27 December · Eight synthetic formats and automatic reindex
+
+We copied eight original synthetic files (below 1 MB) to the same exFAT USB drive as USB-01: JPEG, PNG, H.264 MP4, VP9 WebM, WAV, MP3, TXT and PDF. Windows ejected safely, the drive was reinserted, and the JCO110 DMS re-listed all nine allowlisted items without an admin sign-in: automatic indexing for this controlled set.
+
+A browser-backed read-only Media Lab pass recorded all eight new formats plus the USB-01 control as pass for listing, retrieval, SHA-256 integrity, decode and actual playback. The 3 s silent videos and 2 s tones reached their ended events; images loaded at 1024×768 and 800×600; text displayed; the PDF document frame opened. The first pass exposed a broken same-origin PDF iframe policy; it was fixed and the full run was rerun with no console errors.
+
+Router-side **Unplug Drive** remains pending: the authenticated dashboard showed no attached disk after an idle disconnect, so no UI unmount was claimed. No format or settings change was made.
+
+Details: [USB-02 report](experiments/usb-02/report.md) · [issue #2](https://github.com/mithunkumar0604/ReRouter-JioFiber-Router-Reuse/issues/2)

@@ -15,3 +15,7 @@ Record one physical result as observed on that revision. Seek an independent rep
 - Add results from other JCO110 revisions and other gateways in separate rows.
 - Publish survey software only after a clean source review and synthetic-data tests.
 - Update the [journal](JOURNEY.md) after each verified milestone. No automated upload of device data.
+
+## USB-02 result · 27 December 2026
+
+Eight synthetic USB-02 types (JPEG, PNG, H.264 MP4, VP9 WebM, WAV, MP3, TXT, PDF) plus the USB-01 control passed DMS listing, retrieval, SHA-256, decode and browser playback on JCO110 rev 01 / R1.136 after reinsertion. Still open: the router-side Unplug Drive control, other drives/codecs and the full stability window. [USB-02 report](experiments/usb-02/report.md)
