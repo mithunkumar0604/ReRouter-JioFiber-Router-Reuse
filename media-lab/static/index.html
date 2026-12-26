@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReRouter Media Lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">REROUTER / LOCAL MEDIA BENCH</p>
+      <h1>ReRouter Media Lab</h1>
+      <p class="lead">A read-only DLNA bench for the JCO110 USB media tests. It discovers the normal media server, lists only explicitly allowlisted synthetic test files, retrieves them through the DMS, measures transfer time, and previews image, audio, video, text and PDF content in this browser.</p>
+    </div>
+    <div class="hero-tags" aria-label="Safety properties">
+      <span class="tag local">localhost only</span>
+      <span class="tag">read-only DLNA</span>
+      <span class="tag">no admin login</span>
+      <span class="tag">no cloud</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card task-panel" id="taskPanel" aria-labelledby="taskHeading">
+      <div class="section-head">
+        <div><p class="eyebrow">VISIBLE TASK STATUS</p><h2 id="taskHeading">What the lab is doing</h2></div>
+        <span class="live-chip"><i></i> live state</span>
+      </div>
+      <div class="task-grid">
+        <div class="task-box"><span>Current operation</span><strong id="taskCurrent">Loading application state…</strong></div>
+        <div class="task-box"><span>Next operation</span><strong id="taskNext">—</strong></div>
+        <div class="task-box"><span>User action required</span><strong id="taskUser">—</strong></div>
+        <div class="task-box"><span>Router admin login required</span><strong id="taskAdmin">—</strong></div>
+        <div class="task-box"><span>USB movement required</span><strong id="taskUsb">—</strong></div>
+        <div class="task-box"><span>Updated</span><strong id="taskUpdated">—</strong></div>
+      </div>
+      <div class="task-detail-grid">
+        <div><h3>Completed operations</h3><ol id="taskCompleted" class="completed-list"></ol></div>
+        <div><h3>Errors</h3><p id="taskErrors" class="error-text">None</p><h3>Recovery status</h3><p id="taskRecovery" class="muted">None needed</p></div>
+      </div>
+      <p class="task-note">No router setting is changed by this app. It needs no administration sign-in, and ordinary steps do not ask you to move the USB drive.</p>
+    </section>
+
+    <section class="card controls" aria-labelledby="checksHeading">
+      <div class="section-head">
+        <div><p class="eyebrow">GUIDED READ-ONLY CHECKS</p><h2 id="checksHeading">Step through the DMS</h2></div>
+        <span id="sourceBadge" class="pill">source address not configured</span>
+      </div>
+      <ol class="workflow">
+        <li><b>Discover</b> the DLNA MediaServer over SSDP on the selected local interface.</li>
+        <li><b>Scan</b> the DMS Storage listing. Only the explicitly allowlisted synthetic titles enter the table; other items are counted but hidden.</li>
+        <li><b>Retrieve</b> each listed item through its normal DMS resource, measure time, and check SHA-256 against the fixture manifest.</li>
+        <li><b>Preview / play</b> the item in this browser. The table records what the browser actually loaded or played.</li>
+      </ol>
+      <div class="button-row">
+        <button class="btn primary" id="discoverBtn" type="button">1 · Discover DMS</button>
+        <button class="btn" id="scanBtn" type="button" disabled>2 · Scan Storage listing</button>
+        <button class="btn" id="checkBtn" type="button" disabled>3 · Retrieve &amp; check integrity</button>
+        <button class="btn" id="playBtn" type="button" disabled>4 · Test browser previews</button>
+      </div>
+      <div class="report-links">
+        <span>Privacy-safe report:</span>
+        <a href="/api/report?format=md&amp;download=1">Markdown ↓</a>
+        <a href="/api/report?format=json&amp;download=1">JSON ↓</a>
+      </div>
+      <p id="errorBanner" class="error-banner" role="alert" hidden></p>
+    </section>
+
+    <section class="summary" aria-label="Media compatibility summary">
+      <div class="stat"><span>Tracked files</span><strong id="summaryTotal">0</strong></div>
+      <div class="stat pass"><span>Pass</span><strong id="summaryPass">0</strong></div>
+      <div class="stat fail"><span>Fail</span><strong id="summaryFail">0</strong></div>
+      <div class="stat unsupported"><span>Unsupported</span><strong id="summaryUnsupported">0</strong></div>
+      <div class="stat untested"><span>Untested</span><strong id="summaryUntested">0</strong></div>
+    </section>
+
+    <section class="card" aria-labelledby="tableHeading">
+      <div class="section-head">
+        <div><p class="eyebrow">USB-01 + USB-02 DESIGNATED FIXTURES</p><h2 id="tableHeading">Media compatibility table</h2></div>
+        <span id="hiddenCount" class="pill muted">0 non-designated items hidden</span>
+      </div>
+      <div class="table-scroll">
+        <table class="data" id="compatTable">
+          <thead><tr>
+            <th scope="col">File</th><th scope="col">Type</th><th scope="col">Listed</th><th scope="col">Retrieved</th>
+            <th scope="col">SHA-256 integrity</th><th scope="col">Decoded</th><th scope="col">Played</th>
+            <th scope="col">Transfer</th><th scope="col">Verdict</th>
+          </tr></thead>
+          <tbody id="compatBody"><tr><td colspan="9" class="empty">Loading state…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="hint"><b>untested</b> means no observation yet; <b>fail</b> means a check was tried and failed; <b>unsupported</b> means a decoder/player did not accept the file. A listing alone is not evidence of decode or playback. Transfer time is local HTTP duration, not a storage benchmark.</p>
+    </section>
+
+    <section class="card" aria-labelledby="previewHeading">
+      <div class="section-head">
+        <div><p class="eyebrow">BROWSER PREVIEW + PLAYBACK</p><h2 id="previewHeading">Synthetic media only</h2></div>
+        <span class="pill muted">allowlist enforced</span>
+      </div>
+      <p class="hint">These players fetch only the media named in the allowlist. Image/text previews load on appearance. Use <b>Test browser previews</b> to play each audio and video item.</p>
+      <div id="mediaGrid" class="media-grid"><p class="empty">No allowed files listed yet. Discover the DMS and scan Storage first.</p></div>
+    </section>
+
+    <section class="card footer-card">
+      <h2>What this is — and is not</h2>
+      <p>ReRouter Media Lab uses only the ordinary read-only UPnP/DLNA MediaServer interface on the current LAN. It never signs in to the router, saves settings, uploads files, exposes a port or contacts a cloud service. Only designated synthetic fixtures are shown; all other DMS items are ignored and never proxied.</p>
+      <p class="hint">It is not a general media browser. Write access, file deletion and USB safe-removal are outside this app. See the Compose examples in <code>README.md</code> for starting with the correct local interface address.</p>
+    </section>
+  </main>
+  <footer>ReRouter Media Lab · localhost read-only bench · no cookies, telemetry or external resources</footer>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
