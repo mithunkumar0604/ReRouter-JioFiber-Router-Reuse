@@ -27,3 +27,9 @@ We found a BCM6838 experiment for a different board. Its author lists Ethernet a
 A repeatable isolated LAN test could establish wired access-point support. Wireless repeating needs separate evidence that the JCO110 itself associates upstream and forwards traffic for a second client. A phone providing internet to a laptop does not satisfy that test.
 
 Future entries should include a date, model and revision, the question, controls, outcome, limitations and a public issue link. Keep earlier corrections visible.
+
+## 27 December · Which other JioFiber models have verified support?
+
+We revisited public sources without touching firmware. OpenWrt main now has device trees and image definitions for JCOW414/JCO4032 and JCOW407/JCOW407-IN (both added 20 August 2026), while the 24.10 and 23.05 branches did not contain those files when checked on 27 December. No JCO110 target was found. A community report for JCOW411 is experimental, and JCOW404 remains evidence-poor.
+
+The [model matrix](docs/jio-model-matrix.md) keeps those levels distinct and lists stock-JCO110 reuse candidates: USB DMS is verified; SMB/FTP are stock-UI candidates not yet tested; USB tethering has no stock-source evidence. Do not cross-flash another board.

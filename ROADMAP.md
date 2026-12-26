@@ -15,3 +15,7 @@ Record one physical result as observed on that revision. Seek an independent rep
 - Add results from other JCO110 revisions and other gateways in separate rows.
 - Publish survey software only after a clean source review and synthetic-data tests.
 - Update the [journal](JOURNEY.md) after each verified milestone. No automated upload of device data.
+
+## JioFiber model and reuse map
+
+[JioFiber model compatibility notes](docs/jio-model-matrix.md) record upstream main-tree targets for JCOW414/JCO4032 and JCOW407/JCOW407-IN. JCOW411 is only a community experiment; no JCO110 target was found. Stock-JCO110 reuse candidates are ranked there — DMS is verified, SMB/FTP is untested, and USB tethering has no stock evidence.
