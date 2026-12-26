@@ -5,7 +5,7 @@ Can an old JioFiber gateway extend Wi-Fi upstairs without a cable? We started wi
 **Current verdict · 26 December 2026**  
 For an upstairs wireless repeater, we found no supported setup on the stock interface we inspected. For a wired access point, one decisive test remains. No compatible OpenWrt image has been verified.
 
-[Field guide](docs/field-guide.md) · [Research journal](JOURNEY.md) · [Roadmap](ROADMAP.md) · [Report a result](https://github.com/mithunkumar0604/ReRouter-JioFiber-Router-Reuse/issues/new/choose)
+[Offline report builder](report.html) · [Field guide](docs/field-guide.md) · [Research journal](JOURNEY.md) · [Roadmap](ROADMAP.md) · [Report a result](https://github.com/mithunkumar0604/ReRouter-JioFiber-Router-Reuse/issues/new/choose)
 
 ## What are you trying to do?
 
@@ -31,6 +31,6 @@ A browser may still load websites over mobile data. That does **not** prove the 
 
 Can a Wi-Fi client on a JCO110 get an address **from a separate router over LAN** with fibre disconnected? Start with the [isolated test criteria](docs/field-guide.md). Failed tests are useful too.
 
-This first release contains field notes, test procedures and a local report builder. The private Windows survey dashboard is outside this release. No firmware or router modification tools are distributed.
+This first release contains field notes, test procedures and a local report builder. Download the HTML file and open it locally to prepare a short, text-only result. The Windows survey dashboard is outside this release. No firmware or router modification tools are distributed.
 
 Read [contribution rules](CONTRIBUTING.md) before sharing results. Keep credentials, screenshots, labels and raw logs private. Independent community project, unaffiliated with Jio or OpenWrt.

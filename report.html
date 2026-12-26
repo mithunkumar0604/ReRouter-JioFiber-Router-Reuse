@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ReRouter | Offline test report</title>
+<style>
+body{background:#f1f6f3;color:#162d31;font:17px/1.5 system-ui;margin:0}main{max-width:660px;margin:auto;padding:5vw}small{color:#076452;letter-spacing:.1em;font-weight:bold}h1{line-height:1.1}label{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid #bdcfca}select{font:inherit;padding:6px;border:1px solid #84a59e;border-radius:6px;background:white;color:inherit}pre{white-space:pre-wrap;background:#143538;color:#dcfff3;border-radius:12px;padding:20px;font:15px/1.6 monospace}button{font:inherit;color:white;border:none;border-radius:7px;background:#076452;padding:8px 15px}
+</style>
+<main><small>REROUTER / OFFLINE WORKSHEET</small><h1>What worked on your JCO110?</h1>
+<p>Choose only what you observed. Leave unknowns as untested. This page runs locally and sends nothing.</p>
+<noscript>Enable JavaScript locally to generate a report.</noscript>
+<div id="checks"></div><h2>Public preview</h2><pre id="preview" aria-live="polite"></pre>
+<button id="reset">Clear answers</button><p>Review and copy the text manually into the matching GitHub issue. Add your hardware revision and stock release only. Keep logs and device labels private.</p></main>
+<script>
+const checks=document.getElementById('checks');
+const rows=['Joined Wi-Fi without fibre','Opened local page','USB drive detected','Test media listed','Media opened in player','Upstream lease over LAN','Upstream page reached','Upstream lost on cable removal'];
+const inputs=rows.map(question=>{
+ const label=document.createElement('label'), s=document.createElement('select');
+ label.textContent=question;
+ for(const option of ['Untested','Yes','No','Unclear'])s.add(new Option(option));
+ label.append(s);checks.append(label);return s;
+});
+function render(){
+ const lines=rows.flatMap((q,i)=>inputs[i].selectedIndex>0?['- '+q+' — '+inputs[i].value]:[]);
+ document.getElementById('preview').textContent=['JCO110 | Stock firmware test',...lines.length?lines:['No observations yet.']].join('\n');
+}
+checks.onchange=render;
+document.getElementById('reset').onclick=()=>{inputs.forEach(s=>s.selectedIndex=0);render()};
+render();
+</script></html>
