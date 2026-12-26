@@ -226,7 +226,10 @@
     if (!h.length) { box.appendChild(el('li', 'none', 'None yet')); return; }
     const recent = h.slice(-6).reverse();
     for (const x of recent) {
-      const s = x.summary || {}; const text = new Date(x.at).toLocaleTimeString() + ' · ' + (x.kind || 'run') + ' · ' + (s.pass === undefined ? '' : (s.pass + ' pass / ' + (s.untested || 0) + ' unfinished'));
+      const s = x.summary || {}; let detail = '';
+      if (x.kind === 'retrieve+verify') detail = x.retrieval_pass + '/' + x.items + ' retrieved · ' + x.integrity_pass + '/' + x.items + ' hashes';
+      else if (s.pass !== undefined) detail = s.pass + ' pass' + ((s.untested || 0) ? ' / ' + s.untested + ' pending' : '');
+      const text = new Date(x.at).toLocaleTimeString() + ' · ' + (x.kind || 'run') + (detail ? ' · ' + detail : '');
       box.appendChild(el('li', null, text));
     }
   }
