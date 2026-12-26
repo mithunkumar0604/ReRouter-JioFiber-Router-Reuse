@@ -171,7 +171,7 @@ class HttpSurfaceTests(unittest.TestCase):
     def test_health_state_and_csp(self):
         with urllib.request.urlopen(self.base + "/api/health") as r:
             self.assertEqual(r.status, 200); j = json.loads(r.read()); self.assertTrue(j["local_only"])
-            self.assertIn("default-src 'self'", r.headers.get("Content-Security-Policy", ""))
+            csp = r.headers.get("Content-Security-Policy", ""); self.assertIn("default-src 'self'", csp); self.assertIn("frame-ancestors 'self'", csp); self.assertNotIn("frame-ancestors 'none'", csp)
         with urllib.request.urlopen(self.base + "/api/state") as r:
             s = json.loads(r.read()); self.assertEqual(len(s["results"]), 9); self.assertNotIn("source_ip", s); self.assertEqual(s["app"]["name"], "ReRouter Media Lab")
         with urllib.request.urlopen(self.base + "/") as r:
