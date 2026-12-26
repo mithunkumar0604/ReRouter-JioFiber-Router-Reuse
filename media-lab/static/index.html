@@ -37,6 +37,10 @@
         <div class="task-box"><span>USB movement required</span><strong id="taskUsb">—</strong></div>
         <div class="task-box"><span>Updated</span><strong id="taskUpdated">—</strong></div>
       </div>
+      <div class="progress-wrap">
+        <div class="progress-head"><span>Operation progress</span><strong id="progressText">No active operation</strong></div>
+        <div class="progress-track" id="progressTrack" role="progressbar" aria-label="Current operation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progressBar"></i></div>
+      </div>
       <div class="task-detail-grid">
         <div><h3>Completed operations</h3><ol id="taskCompleted" class="completed-list"></ol></div>
         <div><h3>Errors</h3><p id="taskErrors" class="error-text">None</p><h3>Recovery status</h3><p id="taskRecovery" class="muted">None needed</p></div>

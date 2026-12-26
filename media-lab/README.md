@@ -17,7 +17,7 @@ Open http://127.0.0.1:8788/ . Use `--source-ip` on hosts with more than one inte
 3. **Retrieve & check integrity** — fetch each listed synthetic item through its normal DMS resource URL, measure local duration, compare the SHA-256 with the fixture manifest and, when a decoder is installed, decode it locally.
 4. **Test browser previews** — image previews load in the page; audio/video elements get metadata and playback events, text is shown in a pre element and PDFs attempt an in-page document view. Only after actual DOM events does the browser report decode/playback status.
 
-The **task status panel** is always visible. It shows the current operation, completed operations, the next operation, whether user action is required, whether router admin login is required (this app's path: no), whether USB movement is required, errors and recovery. Terminal output also prints a short progress line for every operation. Its state is read-only JSON from `/api/state`; no automatic events modify router configuration.
+The **task status panel** is always visible. It shows the current operation, completed operations, the next operation, whether user action is required, whether router admin login is required (this app's path: no), whether USB movement is required, errors and recovery. Terminal output also prints a short progress line for every operation. An operation progress bar shows completed / total items and a percent; the recent retrieval-pass list records the last few checks and the recovery result. After a transient DMS scan error the server makes one automatic reconnect to its saved MediaServer description and retries the scan once; the attempt and result stay in the recovery field. It does not retry in a loop, and no automatic events modify router configuration. Its state is read-only JSON from `/api/state`.
 
 ## Status vocabulary
 
@@ -41,7 +41,7 @@ A listing alone is not decode or playback. Transfer time is local HTTP elapsed t
 - `dlna.py` — stdlib SSDP discovery and read-only ContentDirectory SOAP client.
 - `allowlist.json` — explicit synthetic titles, expected sizes and SHA-256 hashes.
 - `static/` — dependency-free HTML, CSS and JS interface.
-- `tests/test_media_lab.py` — 15 offline HTTP/unit tests (XML parsing, allowlist filtering, privacy reports, verdicts, local-host checks).
+- `tests/test_media_lab.py` — 17 offline HTTP/unit tests (XML parsing, allowlist filtering, privacy reports, verdicts, local-host checks).
 
 ## Test
 

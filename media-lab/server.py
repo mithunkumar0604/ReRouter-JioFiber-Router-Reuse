@@ -78,6 +78,7 @@ def new_task() -> dict:
         "errors": [],
         "recovery": "None needed",
         "updated_at": utc_now(),
+        "progress": {"done": 0, "total": 0, "percent": 0, "label": ""},
     }
 
 
@@ -97,6 +98,7 @@ class MediaLab:
         self.hidden_count = 0
         self.scan_done = False
         self.task = new_task()
+        self.history = []
         self.results = {it["key"]: self._fresh_result(it) for it in ALLOW_ITEMS}
         self.last_scan_at = None
         self.last_discovery_at = None
@@ -111,6 +113,12 @@ class MediaLab:
 
     def _touch(self) -> None:
         self.task["updated_at"] = utc_now()
+
+    def _set_progress(self, done: int, total: int, label: str) -> None:
+        with self.lock:
+            total = max(0, int(total)); done = max(0, min(int(done), total))
+            self.task["progress"] = {"done": done, "total": total, "percent": round(100 * done / total) if total else 0, "label": label}
+            self._touch()
 
     def _set_current(self, current: str, next_operation: str | None = None) -> None:
         with self.lock:
@@ -159,7 +167,7 @@ class MediaLab:
                 out = copy.deepcopy(r)
                 out["verdict"] = self.verdict(r)
                 res.append(out)
-            return {"app": {"name": APP_NAME, "version": APP_VERSION, "local_only": True}, "source_configured": bool(self.source_ip), "image_decoder_available": _has_image_decoder(), "discovery": {"status": "pass" if self.description else "untested", "at": self.last_discovery_at, "server_count": self.discovered_count, "friendly_name": self.description.get("friendly_name") if self.description else None, "device_type": self.description.get("device_type") if self.description else None}, "scan_at": self.last_scan_at, "listed_allowed": len(self.found), "hidden_non_allowlisted": self.hidden_count, "results": res, "summary": self.summary(), "task": copy.deepcopy(self.task)}
+            return {"app": {"name": APP_NAME, "version": APP_VERSION, "local_only": True}, "source_configured": bool(self.source_ip), "image_decoder_available": _has_image_decoder(), "discovery": {"status": "pass" if self.description else "untested", "at": self.last_discovery_at, "server_count": self.discovered_count, "friendly_name": self.description.get("friendly_name") if self.description else None, "device_type": self.description.get("device_type") if self.description else None}, "scan_at": self.last_scan_at, "listed_allowed": len(self.found), "hidden_non_allowlisted": self.hidden_count, "results": res, "summary": self.summary(), "task": copy.deepcopy(self.task), "history": copy.deepcopy(self.history[-20:])}
 
     def set_source(self, value: str | None) -> None:
         if value is None:
@@ -223,9 +231,36 @@ class MediaLab:
             raise
 
     def scan(self) -> None:
+        """Scan once, with one automatic reconnection retry after a transient DMS error."""
+        try:
+            return self._scan_once()
+        except DlnaError as exc:
+            if not self.client_for or getattr(self, "_recovery_running", False):
+                raise
+            self._recovery_running = True
+            try:
+                self._set_current("DMS scan failed; automatically reconnecting to the saved MediaServer description", "Retry the DMS Storage listing once")
+                self.client = DlnaClient(self.client_for)
+                self.task["errors"] = []
+                self.task["recovery"] = "Automatic reconnect succeeded; retrying the scan once."
+                self.task["completed"].append("Automatic reconnect after a DMS scan error")
+                self._set_progress(0, 1, "Recovery scan")
+                self._scan_once()
+                self.task["recovery"] = "Automatic reconnect succeeded; scan retry passed."
+                self.history.append({"at": utc_now(), "kind": "auto-recovery", "summary": self.summary()})
+                del self.history[:-30]
+                return
+            except Exception as exc2:
+                self._error("DMS scan still failed after automatic reconnect: " + str(exc2), "Confirm the drive is inserted and the DMS is advertised, then retry. Do not remove an active drive.")
+                raise
+            finally:
+                self._recovery_running = False
+
+    def _scan_once(self) -> None:
         if self.client is None:
             raise DlnaError("No DMS discovered. Run discovery first.")
         self._set_current("Reading DMS ContentDirectory Storage subtree (read-only)", "Run retrieval, hash and decode checks")
+        self._set_progress(0, 1, "Scanning DMS Storage listing")
         try:
             root = self.client.browse("0")
             storage = [e for e in root["entries"] if e.get("type") == "container" and e.get("title", "").strip().casefold() == "storage"]
@@ -269,6 +304,7 @@ class MediaLab:
                 else:
                     r["listed"] = "untested"
                     r["detail"] = "Not observed in the last Storage listing (may be absent, not indexed yet, or removed)"
+            self._set_progress(1, 1, "DMS Storage listing complete")
             self.task["errors"] = []
             self.task["recovery"] = "None needed"
             self._finish("Storage listing scanned: " + str(allowed_seen) + " designated synthetic item(s) listed; " + str(hidden) + " other item(s) hidden", "Run retrieval checks for listed items")
@@ -363,7 +399,9 @@ class MediaLab:
         keys = list(keys) if keys else [it["key"] for it in ALLOW_ITEMS if self.results[it["key"]]["listed"] == "pass"]
         if not keys:
             raise DlnaError("No designated item is listed. Scan the DMS Storage listing first.")
+        started = time.monotonic()
         try:
+            self._set_progress(0, len(keys), "Retrieval + integrity checks")
             for i, key in enumerate(keys, 1):
                 if key not in BY_KEY:
                     continue
@@ -372,7 +410,11 @@ class MediaLab:
                     blob, ctype = self.fetch_blob(key, check=True)
                     self.decode_available(key, blob)
                 except DlnaError:
+                    self._set_progress(i, len(keys), "Retrieval + integrity checks")
                     continue
+                self._set_progress(i, len(keys), "Retrieval + integrity checks")
+            self.history.append({"at": utc_now(), "kind": "retrieve+verify", "items": len(keys), "retrieval_pass": sum(1 for r in self.results.values() if r["retrieval"] == "pass"), "integrity_pass": sum(1 for r in self.results.values() if r["integrity"] == "pass"), "decode_pass": sum(1 for r in self.results.values() if r["decode"] == "pass"), "summary": self.summary(), "elapsed_ms": round((time.monotonic() - started) * 1000, 1)})
+            del self.history[:-30]
             self.task["errors"] = []
             self.task["recovery"] = "None needed"
             self._finish("Retrieval/hash checks attempted for " + str(len(keys)) + " listed item(s)", "Run player checks in the browser")
@@ -392,6 +434,8 @@ class MediaLab:
             r[check] = status
             if detail:
                 r["notes"].append((check + ": " + detail)[:300])
+            done = sum(1 for x in self.results.values() if x["playback"] != "untested")
+            self._set_progress(done, len(self.results), "Browser observations")
             self._finish("Browser observation: " + BY_KEY[key]["title"] + " " + check + " = " + status, "Continue player checks for other designated items")
 
     def report_dict(self) -> dict:

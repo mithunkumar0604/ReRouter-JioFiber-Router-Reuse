@@ -144,6 +144,40 @@ class StateAndPolicyTests(unittest.TestCase):
         self.assertEqual(events, [("verify", 0), ("load", 1)])
         self.assertEqual(lab.results["usb02-image-jpeg"]["decode"], "pass")
 
+    def test_scan_auto_reconnects_once_after_transient_dms_error(self):
+        good = FakeClient()
+        class Flaky:
+            def __init__(self):
+                self.calls = 0
+            def browse(self, oid):
+                self.calls += 1
+                if self.calls == 1:
+                    raise dlna.DlnaError('transient synthetic browse error')
+                return good.browse(oid)
+        flaky = Flaky()
+        lab = labserver.MediaLab('192.168.10.20')
+        lab.client = flaky
+        lab.client_for = 'http://synthetic.invalid/desc.xml'
+        with patch.object(labserver, 'DlnaClient', return_value=flaky):
+            lab.scan()
+        self.assertTrue(lab.scan_done)
+        self.assertEqual(lab.results['usb02-image-jpeg']['listed'], 'pass')
+        self.assertGreaterEqual(flaky.calls, 2)
+        self.assertIn('Automatic reconnect succeeded', lab.task['recovery'])
+        self.assertTrue(any(h.get('kind') == 'auto-recovery' for h in lab.history))
+        self.assertEqual(lab.task['errors'], [])
+
+    def test_progress_history_fields_are_public_state(self):
+        lab = labserver.MediaLab('192.168.10.20')
+        lab._set_progress(4, 9, 'Synthetic progress step')
+        s = lab.public_state()
+        self.assertEqual(s['task']['progress']['percent'], 44)
+        self.assertEqual(s['task']['progress']['done'], 4)
+        self.assertEqual(s['task']['progress']['total'], 9)
+        self.assertEqual(s['history'], [])
+        lab.history.append({'at': '2026-12-27T00:00:00Z', 'kind': 'retrieve+verify', 'summary': {'pass': 9, 'fail': 0, 'unsupported': 0, 'untested': 0}})
+        self.assertEqual(lab.public_state()['history'][-1]['kind'], 'retrieve+verify')
+
     def test_observe_updates_browser_checks_and_rejects_bad_keys(self):
         lab = labserver.MediaLab()
         lab.observe("usb02-image-png", "decode", "pass", "HTMLImageElement")

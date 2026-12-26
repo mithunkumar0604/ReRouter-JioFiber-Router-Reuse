@@ -78,6 +78,11 @@
     $('#taskErrors').textContent = t.errors && t.errors.length ? t.errors.join('\n') : 'None';
     $('#taskRecovery').textContent = t.recovery || 'None needed';
     $('#taskRecovery').className = t.errors && t.errors.length ? 'error-text' : 'muted';
+    const p = t.progress || { done: 0, total: 0, percent: 0, label: '' };
+    $('#progressText').textContent = p.total ? (p.label || 'Operation') + ' · ' + p.done + ' / ' + p.total : 'No active operation';
+    $('#progressBar').style.width = (p.total ? p.percent : 0) + '%';
+    $('#progressTrack').setAttribute('aria-valuenow', String(p.total ? p.percent : 0));
+    $('#progressText').title = p.total ? ('Last progress ' + p.percent + '%') : '';
     $('#sourceBadge').textContent = data && data.source_configured ? 'source address configured' : 'source address not configured — start with --source-ip';
     $('#hiddenCount').textContent = (data && data.hidden_non_allowlisted !== undefined ? data.hidden_non_allowlisted : 0) + ' non-designated item(s) hidden';
   }
@@ -215,9 +220,20 @@
     finally { setBusy(false); render(); }
   }
 
+  function renderHistory() {
+    const box = $('#historyList'); if (!box) return; clear(box);
+    const h = (data && data.history) || [];
+    if (!h.length) { box.appendChild(el('li', 'none', 'None yet')); return; }
+    const recent = h.slice(-6).reverse();
+    for (const x of recent) {
+      const s = x.summary || {}; const text = new Date(x.at).toLocaleTimeString() + ' · ' + (x.kind || 'run') + ' · ' + (s.pass === undefined ? '' : (s.pass + ' pass / ' + (s.untested || 0) + ' unfinished'));
+      box.appendChild(el('li', null, text));
+    }
+  }
+
   function render() {
     if (!data) return;
-    renderTask(); renderSummary(); renderTable(); renderPreviews();
+    renderTask(); renderSummary(); renderTable(); renderPreviews(); renderHistory();
     if (!busy) syncButtons();
   }
 
