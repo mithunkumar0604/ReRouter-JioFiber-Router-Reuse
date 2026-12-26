@@ -34,6 +34,6 @@ We copied eight original synthetic files (below 1 MB) to the same exFAT USB driv
 
 A browser-backed read-only Media Lab pass recorded all eight new formats plus the USB-01 control as pass for listing, retrieval, SHA-256 integrity, decode and actual playback. The 3 s silent videos and 2 s tones reached their ended events; images loaded at 1024×768 and 800×600; text displayed; the PDF document frame opened. The first pass exposed a broken same-origin PDF iframe policy; it was fixed and the full run was rerun with no console errors.
 
-Router-side **Unplug Drive** remains pending: the authenticated dashboard showed no attached disk after an idle disconnect, so no UI unmount was claimed. No format or settings change was made.
+Router-side **Unplug Drive** remains pending: the authenticated dashboard showed no attached disk after an idle disconnect, so no UI unmount was claimed. A short 30-minute stability window (four read-only cycles at 10-minute intervals) then returned 9/9 pass each time, 36 item-observations with no failure; this is not an all-night reliability claim. No format or settings change was made.
 
 Details: [USB-02 report](experiments/usb-02/report.md) · [issue #2](https://github.com/mithunkumar0604/ReRouter-JioFiber-Router-Reuse/issues/2)

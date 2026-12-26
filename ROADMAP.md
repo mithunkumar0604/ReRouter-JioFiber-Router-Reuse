@@ -18,4 +18,4 @@ Record one physical result as observed on that revision. Seek an independent rep
 
 ## USB-02 result · 27 December 2026
 
-Eight synthetic USB-02 types (JPEG, PNG, H.264 MP4, VP9 WebM, WAV, MP3, TXT, PDF) plus the USB-01 control passed DMS listing, retrieval, SHA-256, decode and browser playback on JCO110 rev 01 / R1.136 after reinsertion. Still open: the router-side Unplug Drive control, other drives/codecs and the full stability window. [USB-02 report](experiments/usb-02/report.md)
+Eight synthetic USB-02 types (JPEG, PNG, H.264 MP4, VP9 WebM, WAV, MP3, TXT, PDF) plus the USB-01 control passed DMS listing, retrieval, SHA-256, decode and browser playback on JCO110 rev 01 / R1.136 after reinsertion. Still open: the router-side Unplug Drive control, other drives/codecs and a longer stability window. [USB-02 report](experiments/usb-02/report.md)
