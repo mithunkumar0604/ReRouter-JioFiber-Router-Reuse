@@ -15,7 +15,7 @@ For an upstairs wireless repeater, we found no supported setup on the stock inte
 | Extend another router's Wi-Fi without Ethernet | **No exposed mode found** | We found no client, WDS or repeater option. Some pages remain unverified. |
 | Use a LAN port as an internet WAN port | **No exposed mode found** | A GPON bridge setting alone does not demonstrate this capability. |
 | Use a LAN cable to provide Wi-Fi | **Untested** | We need to verify forwarding and address assignment on an isolated bench. |
-| Play local media from a USB drive | **Observed once** | On a rev 01 unit with R1.136, an exFAT USB drive was recognised and the stock DMS indexed and served an original JPEG. See the [USB-01 report](experiments/usb-01/report.md). Graphical media-player playback, removal and other drives/files remain pending or untested. |
+| Play local media from a USB drive | **Observed once** | On a rev 01 unit with R1.136, an exFAT USB drive was recognised and the stock DMS indexed and served an original JPEG. See the [USB-01 report](experiments/usb-01/report.md). Graphical playback in VLC was also observed in a read-only follow-up; removal and other drives/files remain pending or untested. |
 | Install OpenWrt | **No verified target** | See the [board comparison](docs/boards.md) before assuming a similar model will work. |
 
 ## Try a two-minute check

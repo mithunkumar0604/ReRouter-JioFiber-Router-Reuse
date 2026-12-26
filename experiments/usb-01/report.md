@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-26
 **Unit:** JioFiber JCO110, hardware revision 01, stock firmware ARCTF1_JCO110_R1.136.
-**Status:** **successful one-pass media retrieval and decode; graphical player playback, safe removal and reinsertion are pending.** This is one unit, one image and one session. It does not establish general drive compatibility.
+**Status:** **successful media retrieval/decode and a follow-up graphical VLC playback; safe removal and reinsertion remain pending.** This is one unit and one image. It does not establish general drive compatibility.
 
 **Related issue:** [JCO110 · Does USB media playback work offline?](https://github.com/mithunkumar0604/ReRouter-JioFiber-Router-Reuse/issues/2)
 
@@ -16,7 +16,7 @@
 | Media server availability | **Yes** | The Jio DMS was reachable through its UPnP/DLNA advertisement immediately after insertion. It described itself as a MediaServer (DLNA DMS-1.50) with ContentDirectory. |
 | Media indexing | **Yes** | A ContentDirectory Browse under Storage → volume returned the test item: title REROUTER-USB-01-test-pattern, class object.item.imageItem, 1024×768, size 93,766 bytes, JPEG. |
 | Image retrieval and decode | **Yes** | Fetching the item's ContentDirectory resource returned HTTP 200, image/jpeg, 93,766 bytes. SHA-256 matched the original; the decoded image was 1024×768 and the sampled quadrant colours matched the test pattern. This is a retrieval/decode result, not a graphical media-player playback test. |
-| Graphical media-player playback | **Pending** | No graphical media player was used in the original pass. This remains a required control. |
+| Graphical media-player playback | **Yes — follow-up** | VLC opened the DMS resource URL in a graphical window for four seconds and exited cleanly (code 0). See the follow-up section. The original pass used only retrieval/decode. |
 | Safe removal and reinsertion after serving | **Pending** | The drive was safely ejected from Windows before insertion. Router-side safe removal and removal/reinsertion behaviour were not tested in this pass; the drive remained inserted. |
 
 ## Controls and sequence
@@ -35,9 +35,17 @@ This shows that the stock JCO110 can **detect an exFAT USB volume, expose it thr
 
 The Storage Devices page displayed a "Shared" column as **no** while the DMS ContentDirectory and the media resource were working and returned the image. The meaning of that UI column is unresolved; it was not used as proof of DMS state.
 
-**Pending / not tested:** safe removal and re-enumeration after serving; playback in a graphical media player; multiple clients; audio or video; write access through DMS; USB networking. This is not evidence for USB tethering, Wi-Fi repeating, wired AP forwarding or OpenWrt support.
+**Pending / not tested:** safe removal and re-enumeration after serving; other players; multiple clients; audio or video; write access through DMS; USB networking. This is not evidence for USB tethering, Wi-Fi repeating, wired AP forwarding or OpenWrt support.
 
 The owner's original run was short because the stock admin session times out after about three minutes. The results above came from the UI pages and DLNA queries captured during that run. No raw logs, screenshots, IP addresses, network names, device serial numbers or personal files are included in this public report.
+
+## Follow-up validation — read-only DLNA, no admin login
+
+After review, the same advertised DMS was checked again using only its read-only UPnP/DLNA interface, without signing in to the admin interface. The MediaServer advertisement was still present. Its ContentDirectory still listed the image under Storage as a 1024×768 image item with a 93,766-byte JPEG resource.
+
+Three independent retrievals of that resource each returned HTTP 200 and 93,766 bytes with the same SHA-256 as the original file. The measured local retrieval times were about 128, 139 and 139 ms. Pillow again decoded the image (1024×768 RGB) and the four quadrant colours matched the generated pattern exactly. This is repeat retrieval consistency, not a throughput benchmark.
+
+The same resource URL was then opened in the locally installed **VLC media player** GUI. Its window appeared with the item resource as the title; it played for four seconds and exited with code 0. This is a graphical-player observation for this one JPEG. It does not by itself establish graphical playback in every player or for other formats.
 
 ## Safe-removal investigation — pending action
 
