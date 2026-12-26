@@ -1,0 +1,8 @@
+REROUTER MEDIA LAB - USB-02 SYNTHETIC TEXT FIXTURE
+
+This is an original plain-text test file.
+It is not personal data, not software, and has no executable content.
+
+If this text is visible through the media interface, the plain-text retrieval worked.
+Lines 1-4 are part of the USB-02 collection.
+END OF TEST FIXTURE
