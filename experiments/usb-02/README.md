@@ -6,12 +6,12 @@ This folder contains an original, harmless, non-personal synthetic media set for
 
 | File | Kind | Format |
 |---|---|---|
-| `media/REROUTER-USB-02-pattern.jpg` | image | JPEG, 1024×768 RGB |
-| `media/REROUTER-USB-02-pattern.png` | image | PNG, 800×600 RGBA |
+| `media/REROUTER-USB-02-image-jpeg.jpg` | image | JPEG, 1024×768 RGB |
+| `media/REROUTER-USB-02-image-png.png` | image | PNG, 800×600 RGBA |
 | `media/REROUTER-USB-02-video-h264.mp4` | video | MP4 / H.264 Constrained Baseline / yuv420p; 640×360; 3 s; 24 fps; silent |
 | `media/REROUTER-USB-02-video-vp9.webm` | video | WebM / VP9 / yuv420p; 640×360; 3 s; 24 fps; silent |
-| `media/REROUTER-USB-02-tone.wav` | audio | WAV / PCM S16LE / 44.1 kHz mono / 2 s |
-| `media/REROUTER-USB-02-tone.mp3` | audio | MP3 / 96 kbps / 44.1 kHz mono / 2 s |
+| `media/REROUTER-USB-02-audio-wav.wav` | audio | WAV / PCM S16LE / 44.1 kHz mono / 2 s |
+| `media/REROUTER-USB-02-audio-mp3.mp3` | audio | MP3 / 96 kbps / 44.1 kHz mono / 2 s |
 | `media/REROUTER-USB-02-text.txt` | text | plain UTF-8 text |
 | `media/REROUTER-USB-02-document.pdf` | document | one-page PDF / text + graphic |
 

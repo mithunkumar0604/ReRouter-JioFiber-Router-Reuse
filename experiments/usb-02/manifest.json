@@ -6,6 +6,28 @@
   "prefix": "REROUTER-USB-02-",
   "files": [
     {
+      "kind": "audio",
+      "mime": "audio/mpeg",
+      "duration_s": 2,
+      "codec": "MP3 (libmp3lame)",
+      "bitrate": "96 kbps",
+      "name": "REROUTER-USB-02-audio-mp3.mp3",
+      "bytes": 24764,
+      "sha256": "f3802e5d6b5f9931a7ad33a40fb7626ff34099eda2322a64c4772bc8a7661a2c"
+    },
+    {
+      "kind": "audio",
+      "mime": "audio/wav",
+      "codec": "PCM S16LE",
+      "duration_s": 2,
+      "sample_rate": 44100,
+      "channels": 1,
+      "sample_width_bits": 16,
+      "name": "REROUTER-USB-02-audio-wav.wav",
+      "bytes": 176444,
+      "sha256": "4d99c44cbdca8a9d752e2d94b43cc5d665b4e464d2001e9977ab1d5cc1f40a3e"
+    },
+    {
       "kind": "pdf",
       "mime": "application/pdf",
       "pages": 1,
@@ -20,7 +42,7 @@
       "mime": "image/jpeg",
       "width": 1024,
       "height": 768,
-      "name": "REROUTER-USB-02-pattern.jpg",
+      "name": "REROUTER-USB-02-image-jpeg.jpg",
       "bytes": 92258,
       "sha256": "b3059e36f489126fd88006b2598b9c189c443c0b3a20f11c5057dde40e8d6e1a"
     },
@@ -30,7 +52,7 @@
       "width": 800,
       "height": 600,
       "mode": "RGBA",
-      "name": "REROUTER-USB-02-pattern.png",
+      "name": "REROUTER-USB-02-image-png.png",
       "bytes": 55584,
       "sha256": "fb853b689b0f21d706137b7c9f54497a2a83a2320648febdf6b176b29dbf6e97"
     },
@@ -40,28 +62,6 @@
       "name": "REROUTER-USB-02-text.txt",
       "bytes": 324,
       "sha256": "929b7328dbdfee98396f0a313a49d861a38436fd7691c7667716b53ed717d461"
-    },
-    {
-      "kind": "audio",
-      "mime": "audio/mpeg",
-      "duration_s": 2.0,
-      "codec": "MP3 (libmp3lame)",
-      "bitrate": "96 kbps",
-      "name": "REROUTER-USB-02-tone.mp3",
-      "bytes": 24764,
-      "sha256": "f3802e5d6b5f9931a7ad33a40fb7626ff34099eda2322a64c4772bc8a7661a2c"
-    },
-    {
-      "kind": "audio",
-      "mime": "audio/wav",
-      "codec": "PCM S16LE",
-      "duration_s": 2.0,
-      "sample_rate": 44100,
-      "channels": 1,
-      "sample_width_bits": 16,
-      "name": "REROUTER-USB-02-tone.wav",
-      "bytes": 176444,
-      "sha256": "4d99c44cbdca8a9d752e2d94b43cc5d665b4e464d2001e9977ab1d5cc1f40a3e"
     },
     {
       "kind": "video",

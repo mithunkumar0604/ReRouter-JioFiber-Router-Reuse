@@ -23,11 +23,11 @@
 !/experiments/usb-02/make_media_set.py
 !/experiments/usb-02/manifest.json
 !/experiments/usb-02/media/
-!/experiments/usb-02/media/REROUTER-USB-02-pattern.jpg
-!/experiments/usb-02/media/REROUTER-USB-02-pattern.png
+!/experiments/usb-02/media/REROUTER-USB-02-image-jpeg.jpg
+!/experiments/usb-02/media/REROUTER-USB-02-image-png.png
 !/experiments/usb-02/media/REROUTER-USB-02-video-h264.mp4
 !/experiments/usb-02/media/REROUTER-USB-02-video-vp9.webm
-!/experiments/usb-02/media/REROUTER-USB-02-tone.wav
-!/experiments/usb-02/media/REROUTER-USB-02-tone.mp3
+!/experiments/usb-02/media/REROUTER-USB-02-audio-wav.wav
+!/experiments/usb-02/media/REROUTER-USB-02-audio-mp3.mp3
 !/experiments/usb-02/media/REROUTER-USB-02-text.txt
 !/experiments/usb-02/media/REROUTER-USB-02-document.pdf
