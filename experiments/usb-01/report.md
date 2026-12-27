@@ -47,11 +47,11 @@ Three independent retrievals of that resource each returned HTTP 200 and 93,766 
 
 The same resource URL was then opened in the locally installed **VLC media player** GUI. Its window appeared with the item resource as the title; it played for four seconds and exited with code 0. This is a graphical-player observation for this one JPEG. It does not by itself establish graphical playback in every player or for other formats.
 
-### Visible-rendering check (27 December)
+### Visible-rendering check — direct from DMS (27 December)
 
-A window title and a zero exit code do not by themselves prove that an image was painted. We therefore repeated the check with the exact same generated JPEG from its local copy in VLC 3.0.12, again without any admin login. VLC's window was confirmed on-screen and made the foreground window. An on-screen capture of its 1028×898 window contained the expected four full-colour quadrant fills: red top-left, green top-right, blue bottom-left and orange bottom-right. Those colours appear at the exact RGB values from the generated image (about 125k, 126k, 74k and 74k pixels respectively). This explicitly confirms that VLC visibly rendered the test pattern. The screenshot is a local check and is not published.
+A window title and a zero exit code do not by themselves prove that an image was painted. After the DMS was reachable again, VLC 3.0.12 was opened directly with the item’s DLNA ContentDirectory resource URL (not a local copy) and without any admin login. The VLC window was verified on-screen and in the foreground: its title contained the advertised JPEG resource name. An on-screen capture of its 1028×898 window contained the four expected full-colour quadrant fills in the correct positions — red top-left, green top-right, blue bottom-left and orange bottom-right — at the exact generated RGB values (about 125k, 126k, 74k and 59k pixels respectively). The screenshot is a local check and is not published.
 
-This visible-rendering check used the local copy of the original file; the earlier DMS-resource-URL launch supplies the network-path observation. It does not by itself establish graphical playback in every player or for other formats.
+This directly confirms visible rendering from the router’s DLNA resource. It does not by itself establish graphical playback in every player or for other formats.
 
 ## Safe-removal investigation — pending action
 

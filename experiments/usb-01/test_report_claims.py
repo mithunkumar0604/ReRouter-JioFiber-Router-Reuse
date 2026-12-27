@@ -27,9 +27,9 @@ class ReportClaimsTests(unittest.TestCase):
         self.assertNotIn("Safe removal and reinsertion after serving | **Yes", REPORT)
 
     def test_visible_rendering_check_is_documented_without_publishing_a_screenshot(self):
-        self.assertIn("### Visible-rendering check (27 December)", REPORT)
-        self.assertIn("expected four full-colour quadrant fills", REPORT)
-        self.assertIn("visibly rendered the test pattern", REPORT)
+        self.assertIn("### Visible-rendering check — direct from DMS (27 December)", REPORT)
+        self.assertIn("four expected full-colour quadrant fills", REPORT)
+        self.assertIn("directly confirms visible rendering from the router’s DLNA resource", REPORT)
         self.assertIn("screenshot is a local check and is not published", REPORT)
 
     def test_report_contains_no_network_identifiers_or_local_paths(self):
