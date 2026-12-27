@@ -178,6 +178,28 @@ class StateAndPolicyTests(unittest.TestCase):
         lab.history.append({'at': '2026-12-27T00:00:00Z', 'kind': 'retrieve+verify', 'summary': {'pass': 9, 'fail': 0, 'unsupported': 0, 'untested': 0}})
         self.assertEqual(lab.public_state()['history'][-1]['kind'], 'retrieve+verify')
 
+    def test_single_file_check_history_counts_only_that_selection(self):
+        lab = labserver.MediaLab()
+        lab.client = object()
+        for r in lab.results.values():
+            for f in ("listed", "retrieval", "integrity", "decode", "playback"):
+                r[f] = "pass"
+
+        def fake_fetch(key, check=False):
+            return b"synthetic selection test", "image/jpeg"
+
+        with patch.object(lab, "fetch_blob", side_effect=fake_fetch), patch.object(lab, "decode_available", return_value=True):
+            lab.check_listed(["usb02-image-jpeg"])
+        h = lab.history[-1]
+        self.assertEqual(h["items"], 1)
+        self.assertEqual(h["selection"], ["usb02-image-jpeg"])
+        self.assertEqual(h["retrieval_pass"], 1)
+        self.assertEqual(h["integrity_pass"], 1)
+        self.assertEqual(h["decode_pass"], 1)
+        self.assertEqual(h["playback_pass"], 1)
+        self.assertEqual(lab.task["progress"]["total"], 1)
+        self.assertEqual(lab.task["progress"]["done"], 1)
+
     def test_observe_updates_browser_checks_and_rejects_bad_keys(self):
         lab = labserver.MediaLab()
         lab.observe("usb02-image-png", "decode", "pass", "HTMLImageElement")
@@ -187,6 +209,14 @@ class StateAndPolicyTests(unittest.TestCase):
         with self.assertRaises(KeyError): lab.observe("not-in-allowlist", "decode", "pass")
         with self.assertRaises(ValueError): lab.observe("usb02-image-png", "bogus", "pass")
         with self.assertRaises(ValueError): lab.observe("usb02-image-png", "decode", "weird")
+
+
+class WebUiSourceTests(unittest.TestCase):
+    def test_pdf_preview_requires_visible_confirmation_not_just_iframe_load(self):
+        js = (ROOT / "static" / "app.js").read_text(encoding="utf-8")
+        self.assertNotIn("Document frame loaded; browser PDF viewer may display it", js)
+        self.assertNotIn("PDF loaded in the browser document frame", js)
+        self.assertIn("Confirm PDF page is visible", js)
 
 
 class HttpSurfaceTests(unittest.TestCase):

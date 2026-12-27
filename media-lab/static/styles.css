@@ -98,3 +98,5 @@ footer { text-align: center; color: #78989f; font-size: .72rem; padding-top: 6px
 .progress-head strong { color: #d4f3ea; font: 600 .78rem/1.35 var(--sans); letter-spacing: 0; text-transform: none; text-align: right; }
 .progress-track { height: 9px; border-radius: 999px; overflow: hidden; border: 1px solid var(--line); background: #07141b; }
 .progress-track i { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--accent), #97f6de); transition: width .25s ease; }
+
+.pdf-confirm { width: 100%; margin-top: 8px; }

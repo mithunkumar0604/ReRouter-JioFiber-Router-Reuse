@@ -396,7 +396,11 @@ class MediaLab:
     def check_listed(self, keys: list[str] | None = None) -> None:
         if self.client is None:
             raise DlnaError("No DMS discovered. Run discovery first.")
-        keys = list(keys) if keys else [it["key"] for it in ALLOW_ITEMS if self.results[it["key"]]["listed"] == "pass"]
+        if keys:
+            # History counters belong to this selection, not to every known fixture.
+            keys = list(dict.fromkeys(k for k in keys if k in BY_KEY))
+        else:
+            keys = [it["key"] for it in ALLOW_ITEMS if self.results[it["key"]]["listed"] == "pass"]
         if not keys:
             raise DlnaError("No designated item is listed. Scan the DMS Storage listing first.")
         started = time.monotonic()
@@ -413,7 +417,8 @@ class MediaLab:
                     self._set_progress(i, len(keys), "Retrieval + integrity checks")
                     continue
                 self._set_progress(i, len(keys), "Retrieval + integrity checks")
-            self.history.append({"at": utc_now(), "kind": "retrieve+verify", "items": len(keys), "retrieval_pass": sum(1 for r in self.results.values() if r["retrieval"] == "pass"), "integrity_pass": sum(1 for r in self.results.values() if r["integrity"] == "pass"), "decode_pass": sum(1 for r in self.results.values() if r["decode"] == "pass"), "summary": self.summary(), "elapsed_ms": round((time.monotonic() - started) * 1000, 1)})
+            selected_results = [self.results[k] for k in keys]
+            self.history.append({"at": utc_now(), "kind": "retrieve+verify", "items": len(keys), "selection": list(keys), "retrieval_pass": sum(1 for r in selected_results if r["retrieval"] == "pass"), "integrity_pass": sum(1 for r in selected_results if r["integrity"] == "pass"), "decode_pass": sum(1 for r in selected_results if r["decode"] == "pass"), "playback_pass": sum(1 for r in selected_results if r["playback"] == "pass"), "elapsed_ms": round((time.monotonic() - started) * 1000, 1)})
             del self.history[:-30]
             self.task["errors"] = []
             self.task["recovery"] = "None needed"

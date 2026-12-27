@@ -143,9 +143,15 @@
       return pre;
     }
     if (r.kind === 'pdf') {
+      // A frame load event is not proof that the PDF page was actually painted.
+      // Show the browser PDF viewer, but ask the operator to confirm visible rendering.
+      const wrap = el('div', 'pdf-preview');
       const frame = el('iframe'); frame.title = r.title + ' PDF document'; frame.dataset.preview = 'pdf';
-      frame.addEventListener('load', async () => { if (frame.dataset.observedLoad) return; frame.dataset.observedLoad = '1'; await observe(key, 'decode', 'pass', 'PDF loaded in the browser document frame'); await observe(key, 'playback', 'pass', 'Document frame loaded; browser PDF viewer may display it'); });
-      frame.src = '/api/media/' + encodeURIComponent(key); return frame;
+      frame.addEventListener('load', () => { frame.dataset.loaded = '1'; });
+      frame.src = '/api/media/' + encodeURIComponent(key);
+      const confirm = el('button', 'btn pdf-confirm', 'Confirm PDF page is visible'); confirm.type = 'button';
+      confirm.addEventListener('click', async () => { confirm.disabled = true; await observe(key, 'playback', 'pass', 'Operator confirmed a visibly rendered PDF page in the browser viewer'); confirm.textContent = 'PDF rendering confirmed'; });
+      wrap.appendChild(frame); wrap.appendChild(confirm); return wrap;
     }
     return el('p', 'muted', 'No preview element for this type');
   }
