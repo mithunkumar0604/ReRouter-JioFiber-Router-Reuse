@@ -11,3 +11,5 @@
 [Wireless client discussion on JCOW414](https://github.com/Asjohn720/jiofiber-jcow414-openwrt/issues/8) documents a community fix on that platform. A repository topic tag is weaker evidence than a board definition and physical test.
 
 We found no JCO110 target in the [OpenWrt hardware table](https://openwrt.org/toh/start) checked on 26 December 2026. This can change. If you find one, link to the exact board definition and official support status in a documentation issue. Do not test another board's image. A settings backup cannot recover an unbootable device.
+
+For a dated comparison of JioFiber models, upstream main-tree targets and stock-JCO110 reuse candidates, see the [JioFiber model compatibility notes](jio-model-matrix.md). This is a desk review and not a flashing guide.
