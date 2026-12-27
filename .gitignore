@@ -7,6 +7,11 @@
 !/ROADMAP.md
 !/CONTRIBUTING.md
 !/report.html
+!/experiments/
+!/experiments/usb-01/
+!/experiments/usb-01/report.md
+!/experiments/usb-01/test-pattern.jpg
+!/experiments/usb-01/make_test_pattern.py
 !/docs/
 !/docs/boards.md
 !/docs/field-guide.md
@@ -16,3 +21,5 @@
 !/.github/ISSUE_TEMPLATE/hardware.yml
 !/.github/ISSUE_TEMPLATE/feature.md
 !/.github/ISSUE_TEMPLATE/config.yml
+
+!/experiments/usb-01/test_report_claims.py
