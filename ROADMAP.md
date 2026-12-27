@@ -27,4 +27,4 @@ Record one physical result as observed on that revision. Seek an independent rep
 
 ## Phase 4C wired-AP trial (27 December 2026)
 
-- [Wired-AP trial result — not demonstrated; rolled back](docs/phase4c-wired-ap-result.md) — first post-cable DHCP test failed; D‑Link/CCTV path restored and Jio DHCP/IPv6 settings verified back on.
+- [Wired-AP trial result — verified on Jio LAN 2](docs/phase4c-wired-ap-result.md) — LAN 1 had no link light; LAN 2 retry obtained a Syrotech DHCP lease, correct gateway/DNS, source-bound HTTPS and 0% ping loss. Rolled back.

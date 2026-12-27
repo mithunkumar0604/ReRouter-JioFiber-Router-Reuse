@@ -4,7 +4,7 @@
 
 Existing path (supplied by the owner): **Syrotech ISP device → D-Link DIR-615 → CCTV and Wi-Fi**. The JCO110 is a spare with fibre disconnected. There is no spare Ethernet cable.
 
-> **Phase 4C trial result (27 December 2026):** a first controlled attempt with this plan was made and rolled back after the client received no DHCP lease. See [the result and evidence boundary](phase4c-wired-ap-result.md). This plan remains the pre-test procedure, not a verified recipe.
+> **Phase 4C trial result (27 December 2026):** the first attempt on Jio LAN 1 had no link light and no DHCP lease. A retry on Jio LAN 2 succeeded: fresh Syrotech DHCP lease, correct gateway/DNS, source-bound HTTPS and 0% packet loss over 10 pings. See [the result](phase4c-wired-ap-result.md). One successful trial, then rolled back; not yet a general recipe.
 
 ## 1. Decision gate — all must be ready before touching a cable
 
