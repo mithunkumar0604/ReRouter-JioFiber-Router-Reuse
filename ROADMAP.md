@@ -19,3 +19,8 @@ Record one physical result as observed on that revision. Seek an independent rep
 ## JioFiber model and reuse map
 
 [JioFiber model compatibility notes](docs/jio-model-matrix.md) record upstream main-tree targets for JCOW414/JCO4032 and JCOW407/JCOW407-IN. JCOW411 is only a community experiment; no JCO110 target was found. Stock-JCO110 reuse candidates are ranked there — DMS is verified, SMB/FTP is untested, and USB tethering has no stock evidence.
+
+## Phase 4 preparation (27 December 2026)
+
+- [Reversible wired access point plan](docs/phase4-ethernet-plan.md) — preconditions, service/CCTV risks, DHCP/IP conflict prevention, actual-route proof, failure detection and rollback.
+- [JCO110 reuse possibilities, evidence table](docs/phase4-reuse-notes.md) — demonstrated DMS, untested SMB/FTP candidates, multi-client test, and no-exposure wireless uplink.

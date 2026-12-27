@@ -33,3 +33,7 @@ Future entries should include a date, model and revision, the question, controls
 We revisited public sources without touching firmware. OpenWrt main now has device trees and image definitions for JCOW414/JCO4032 and JCOW407/JCOW407-IN (both added 20 August 2026), while the 24.10 and 23.05 branches did not contain those files when checked on 27 December. No JCO110 target was found. A community report for JCOW411 is experimental, and JCOW404 remains evidence-poor.
 
 The [model matrix](docs/jio-model-matrix.md) keeps those levels distinct and lists stock-JCO110 reuse candidates: USB DMS is verified; SMB/FTP are stock-UI candidates not yet tested; USB tethering has no stock-source evidence. Do not cross-flash another board.
+
+## 27 December · Phase 4 preparation
+
+We prepared a reversible wired-AP test using only the existing uplink cable temporarily: it names the Internet outage and CCTV risk, checks against duplicate DHCP/IPv6 advertisements and address conflict, describes a real Internet-route proof with the iPhone path excluded, and a no-reset rollback. Separately we ordered possible reuse by evidence: DMS over Wi-Fi is demonstrated; SMB/FTP are stock-UI candidates not tested; multi-client DLNA remains unmeasured; WDS/repeater/client uplink is not exposed; no JCO110 OpenWrt target exists.
