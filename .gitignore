@@ -16,3 +16,16 @@
 !/.github/ISSUE_TEMPLATE/hardware.yml
 !/.github/ISSUE_TEMPLATE/feature.md
 !/.github/ISSUE_TEMPLATE/config.yml
+
+!/media-lab/
+!/media-lab/README.md
+!/media-lab/server.py
+!/media-lab/dlna.py
+!/media-lab/allowlist.json
+!/media-lab/static/
+!/media-lab/static/index.html
+!/media-lab/static/styles.css
+!/media-lab/static/app.js
+!/media-lab/tests/
+!/media-lab/tests/__init__.py
+!/media-lab/tests/test_media_lab.py

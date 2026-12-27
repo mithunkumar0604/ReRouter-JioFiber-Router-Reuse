@@ -15,3 +15,7 @@ Record one physical result as observed on that revision. Seek an independent rep
 - Add results from other JCO110 revisions and other gateways in separate rows.
 - Publish survey software only after a clean source review and synthetic-data tests.
 - Update the [journal](JOURNEY.md) after each verified milestone. No automated upload of device data.
+
+## Measurement tools
+
+- [ReRouter Media Lab](media-lab/README.md) is a localhost-only, read-only DMS bench for allowlisted synthetic files. It records listing, retrieval, integrity, decode and browser playback separately; it does not change router configuration and is not a compatibility claim by itself.

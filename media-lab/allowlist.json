@@ -1,0 +1,97 @@
+{
+  "schema": "rerouter.media_lab.allowlist.v1",
+  "note": "Only these explicitly synthesised test titles may be shown or downloaded by Media Lab. All other DLNA content is ignored and never proxied.",
+  "source_issue": "https://github.com/mithunkumar0604/ReRouter-JioFiber-Router-Reuse/issues/2",
+  "items": [
+    {
+      "key": "usb01-jpeg",
+      "title": "REROUTER-USB-01-test-pattern",
+      "label": "USB-01 test JPEG",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 93766,
+      "sha256": "1b421155498a1a7e21abac7ce52aad4c84e87d95d29259fb493d653b53e7ebd1",
+      "experiment": "USB-01"
+    },
+    {
+      "key": "usb02-audio-mp3",
+      "title": "REROUTER-USB-02-audio-mp3",
+      "label": "USB-02 audio mp3",
+      "kind": "audio",
+      "mime": "audio/mpeg",
+      "bytes": 24764,
+      "sha256": "f3802e5d6b5f9931a7ad33a40fb7626ff34099eda2322a64c4772bc8a7661a2c",
+      "experiment": "USB-02"
+    },
+    {
+      "key": "usb02-audio-wav",
+      "title": "REROUTER-USB-02-audio-wav",
+      "label": "USB-02 audio wav",
+      "kind": "audio",
+      "mime": "audio/wav",
+      "bytes": 176444,
+      "sha256": "4d99c44cbdca8a9d752e2d94b43cc5d665b4e464d2001e9977ab1d5cc1f40a3e",
+      "experiment": "USB-02"
+    },
+    {
+      "key": "usb02-document",
+      "title": "REROUTER-USB-02-document",
+      "label": "USB-02 document",
+      "kind": "pdf",
+      "mime": "application/pdf",
+      "bytes": 3090,
+      "sha256": "6d222dfda6c32347356a3b99a539ae5cf9643bc6499aceebc5e7c6eca4c2318e",
+      "experiment": "USB-02"
+    },
+    {
+      "key": "usb02-image-jpeg",
+      "title": "REROUTER-USB-02-image-jpeg",
+      "label": "USB-02 image jpeg",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "bytes": 92258,
+      "sha256": "b3059e36f489126fd88006b2598b9c189c443c0b3a20f11c5057dde40e8d6e1a",
+      "experiment": "USB-02"
+    },
+    {
+      "key": "usb02-image-png",
+      "title": "REROUTER-USB-02-image-png",
+      "label": "USB-02 image png",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 55584,
+      "sha256": "fb853b689b0f21d706137b7c9f54497a2a83a2320648febdf6b176b29dbf6e97",
+      "experiment": "USB-02"
+    },
+    {
+      "key": "usb02-text",
+      "title": "REROUTER-USB-02-text",
+      "label": "USB-02 text",
+      "kind": "text",
+      "mime": "text/plain; charset=utf-8",
+      "bytes": 324,
+      "sha256": "929b7328dbdfee98396f0a313a49d861a38436fd7691c7667716b53ed717d461",
+      "experiment": "USB-02"
+    },
+    {
+      "key": "usb02-video-h264",
+      "title": "REROUTER-USB-02-video-h264",
+      "label": "USB-02 video h264",
+      "kind": "video",
+      "mime": "video/mp4",
+      "bytes": 179554,
+      "sha256": "b09acf0a454340b0702a8759c1323369725d5d968ccd1c5889640aea2d80f578",
+      "experiment": "USB-02"
+    },
+    {
+      "key": "usb02-video-vp9",
+      "title": "REROUTER-USB-02-video-vp9",
+      "label": "USB-02 video vp9",
+      "kind": "video",
+      "mime": "video/webm",
+      "bytes": 178358,
+      "sha256": "40e6f88ef2463c3a9eacc196367604c9040f67b0743e32b8030c7d57755047cc",
+      "experiment": "USB-02"
+    }
+  ]
+}
