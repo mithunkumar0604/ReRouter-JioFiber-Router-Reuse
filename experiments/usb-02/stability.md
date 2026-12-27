@@ -27,6 +27,6 @@ The monitor ran four cycles at 10-minute intervals: Storage scan, retrieval, SHA
 | REROUTER-USB-02-text | 37.45 | 61.1 | 85.24 |
 | REROUTER-USB-02-document | 49.15 | 86.8 | 152.42 |
 
-Latency varies with ordinary local Wi-Fi/OS scheduling and is not a benchmark. The window is ~30 minutes; it is not an overnight reliability claim. Browser playback was checked in three full post-fix browser runs, not during each soak cycle. The monitor was stopped after four cycles to avoid an expensive hours-long soak.
+Latency varies with ordinary local Wi-Fi/OS scheduling and is not a benchmark. The window is ~30 minutes; it is not an overnight reliability claim. Full browser checks were separate from the 10-minute cycles. The final stricter pass required screenshot-verified visible rendering plus explicit confirmation for the PDF; it reached 9/9 with zero console errors. The monitor was stopped after four cycles to avoid an expensive hours-long soak.
 
 Source: local usb02-stability-20261227.jsonl (not published; no raw logs or network identifiers).
