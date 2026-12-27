@@ -18,6 +18,8 @@ For an upstairs wireless repeater, we found no supported setup on the stock inte
 | Play local media from a USB drive | **Untested** | A media-server menu exists. Mounting a drive and playing a file are separate tests. |
 | Install OpenWrt | **No verified target** | See the [board comparison](docs/boards.md) before assuming a similar model will work. |
 
+**27 December update:** [USB-02](experiments/usb-02/report.md) added eight synthetic file types. All were indexed, served, hash-verified, decoded and played by the stock DMS and a browser on the same JCO110 unit. Router-side Unplug Drive remains pending.
+
 ## Try a two-minute check
 
 1. Use a spare unit you are authorised to test. Leave your working router and cables alone.
