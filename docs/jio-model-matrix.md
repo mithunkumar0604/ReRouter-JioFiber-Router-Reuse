@@ -19,7 +19,7 @@ The JCOW401 and JCOW403 strings appear only in isolated community issue/PR refer
 - JCOW414 device tree: [en7528_jiofiber_jcow414.dts](https://github.com/openwrt/openwrt/blob/main/target/linux/econet/dts/en7528_jiofiber_jcow414.dts), model "JioFiber JCOW414".
 - JCOW407 device tree: [en7528_jiofiber_jcow407.dts](https://github.com/openwrt/openwrt/blob/main/target/linux/econet/dts/en7528_jiofiber_jcow407.dts), model "JioFiber JCOW407".
 - [Econet image definitions](https://github.com/openwrt/openwrt/blob/main/target/linux/econet/image/en7528.mk) list JCOW414 with alternate name JCO4032 and JCOW407 with alternate name JCOW407-IN.
-- The OpenWrt wiki 404 and ToH pages were behind an automated proof-of-work check during this review and could not be read. The upstream files and their commit records were directly accessible and are the evidence used above. This is a source-level check, not a hardware test.
+- The OpenWrt wiki device and ToH pages were behind an automated proof-of-work check during this review and could not be read. The upstream files and their commit records were directly accessible and are the evidence used above. This is a source-level check, not a hardware test.
 
 ## Practical stock JCO110 reuse, ordered by evidence
 
