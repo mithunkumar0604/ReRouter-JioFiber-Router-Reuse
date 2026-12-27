@@ -24,3 +24,7 @@ Record one physical result as observed on that revision. Seek an independent rep
 
 - [Reversible wired access point plan](docs/phase4-ethernet-plan.md) — preconditions, service/CCTV risks, DHCP/IP conflict prevention, actual-route proof, failure detection and rollback.
 - [JCO110 reuse possibilities, evidence table](docs/phase4-reuse-notes.md) — demonstrated DMS, untested SMB/FTP candidates, multi-client test, and no-exposure wireless uplink.
+
+## Phase 4C wired-AP trial (27 December 2026)
+
+- [Wired-AP trial result — not demonstrated; rolled back](docs/phase4c-wired-ap-result.md) — first post-cable DHCP test failed; D‑Link/CCTV path restored and Jio DHCP/IPv6 settings verified back on.

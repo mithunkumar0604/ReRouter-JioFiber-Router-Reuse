@@ -37,3 +37,7 @@ The [model matrix](docs/jio-model-matrix.md) keeps those levels distinct and lis
 ## 27 December · Phase 4 preparation
 
 We prepared a reversible wired-AP test using only the existing uplink cable temporarily: it names the Internet outage and CCTV risk, checks against duplicate DHCP/IPv6 advertisements and address conflict, describes a real Internet-route proof with the iPhone path excluded, and a no-reset rollback. Separately we ordered possible reuse by evidence: DMS over Wi-Fi is demonstrated; SMB/FTP are stock-UI candidates not tested; multi-client DLNA remains unmeasured; WDS/repeater/client uplink is not exposed; no JCO110 OpenWrt target exists.
+
+## 27 December · Phase 4C wired-AP attempt
+
+With the owner present we tested a wired LAN access point once. After preflight (Syrotech router with PPPoE and DHCP, its pool using the whole subnet) and an owner-approved separate management-subnet choice, we set Jio to IPv4 only and DHCPv4 None, and moved the yellow D‑Link WAN cable to a Jio LAN port. The laptop never received an upstream DHCP lease, so the test failed at the first gate. We told the owner to restore the cable immediately. The D‑Link Wi‑Fi path returned 200; after rollback (DHCPv4 Server on, IPv4/IPv6 restored and a power cycle) both DHCP servers were Enabled again and the laptop got its Jio lease. The original blank DHCP Domain Name had to be set to home.arpa to satisfy the validator; that is the only residual difference. Full sanitised result: [Phase 4C result](docs/phase4c-wired-ap-result.md).

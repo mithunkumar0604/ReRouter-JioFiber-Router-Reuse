@@ -4,6 +4,8 @@
 
 Existing path (supplied by the owner): **Syrotech ISP device → D-Link DIR-615 → CCTV and Wi-Fi**. The JCO110 is a spare with fibre disconnected. There is no spare Ethernet cable.
 
+> **Phase 4C trial result (27 December 2026):** a first controlled attempt with this plan was made and rolled back after the client received no DHCP lease. See [the result and evidence boundary](phase4c-wired-ap-result.md). This plan remains the pre-test procedure, not a verified recipe.
+
 ## 1. Decision gate — all must be ready before touching a cable
 
 - [ ] Owner is present and accepts a short Internet outage for the home D-Link Wi-Fi and anything on it that needs remote/cloud access.
